@@ -2,3 +2,7 @@
 Submissions/
 wips/
 .ipynb_checkpoints/XGBModelHousePricing2.1-checkpoint.ipynb
+.venv/
+__pycache__/
+*.pyc
+submission.csv
