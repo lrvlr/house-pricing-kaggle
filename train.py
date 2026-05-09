@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
-from sklearn.metrics import mean_squared_error
+from sklearn.metrics import root_mean_squared_error
 from sklearn.model_selection import GridSearchCV, train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import RobustScaler
@@ -80,7 +80,7 @@ REMOVE_AFTER_BIVS = [
 # ---------------------------------------------------------------------------
 
 num = [c for c in train.select_dtypes(include="number").columns if c not in DISMISS]
-cat = [c for c in train.select_dtypes(include="object").columns if c not in DISMISS]
+cat = [c for c in train.select_dtypes(include=["object", "str"]).columns if c not in DISMISS]
 
 cat_encoded = cat + list(CAT_BIVARIATES.keys())
 cat_encoded = [c for c in cat_encoded if c not in REMOVE_AFTER_BIVS]
@@ -151,7 +151,7 @@ print(f"\nBest params (CV score={search.best_score_:.3f}):")
 print(search.best_params_)
 
 preds = search.predict(X_val)
-rmse = mean_squared_error(y_val, preds, squared=False)
+rmse = root_mean_squared_error(y_val, preds)
 print(f"Validation RMSE: {rmse:.5f}")
 
 # ---------------------------------------------------------------------------
